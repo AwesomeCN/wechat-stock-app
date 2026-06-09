@@ -1,0 +1,144 @@
+<view class="page">
+  <view class="topbar">
+    <view>
+      <text class="eyebrow">Daily Market</text>
+      <text class="title">股票监控台</text>
+    </view>
+    <button class="icon-button" bindtap="handleRefresh" aria-label="刷新">↻</button>
+  </view>
+
+  <view class="market-band">
+    <view class="market-summary">
+      <text class="summary-number {{marketMoodClass}}">{{summary.avgChangeText}}</text>
+      <text class="summary-label">自选均涨跌</text>
+    </view>
+    <view class="summary-metrics">
+      <view>
+        <text class="metric-value">{{summary.upCount}}</text>
+        <text class="metric-label">上涨</text>
+      </view>
+      <view>
+        <text class="metric-value">{{summary.downCount}}</text>
+        <text class="metric-label">下跌</text>
+      </view>
+      <view>
+        <text class="metric-value">{{summary.alertCount}}</text>
+        <text class="metric-label">触发</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="index-grid">
+    <view class="index-card" wx:for="{{indexes}}" wx:key="code">
+      <text class="index-name">{{item.name}}</text>
+      <text class="index-price">{{item.price}}</text>
+      <text class="index-change {{item.changeClass}}">{{item.changeText}}</text>
+    </view>
+  </view>
+
+  <view class="toolbar">
+    <view class="search-box">
+      <text class="search-icon">⌕</text>
+      <input value="{{keyword}}" placeholder="代码、名称、行业" confirm-type="search" bindinput="handleKeywordInput" />
+    </view>
+    <button class="small-button" bindtap="handleOpenAdd">＋</button>
+  </view>
+
+  <view class="segment">
+    <button wx:for="{{filters}}" wx:key="value" class="segment-item {{activeFilter === item.value ? 'active' : ''}}" data-value="{{item.value}}" bindtap="handleFilterChange">{{item.label}}</button>
+  </view>
+
+  <view class="alert-strip" wx:if="{{alerts.length}}">
+    <view class="strip-title">
+      <text>今日提醒</text>
+      <text>{{alerts.length}}</text>
+    </view>
+    <view class="alert-pill" wx:for="{{alerts}}" wx:key="code">
+      <text>{{item.name}}</text>
+      <text>{{item.alertText}}</text>
+    </view>
+  </view>
+
+  <view class="stock-list">
+    <view class="stock-card {{item.alertType ? 'warning' : ''}}" wx:for="{{visibleStocks}}" wx:key="code">
+      <view class="stock-main">
+        <view>
+          <view class="name-row">
+            <text class="stock-name">{{item.name}}</text>
+            <text class="industry">{{item.industry}}</text>
+          </view>
+          <text class="stock-code">{{item.market}}{{item.code}}</text>
+        </view>
+        <view class="quote">
+          <text class="price">{{item.price}}</text>
+          <text class="change {{item.changeClass}}">{{item.changeText}}</text>
+        </view>
+      </view>
+
+      <view class="trend" aria-label="分时趋势">
+        <view wx:for="{{item.trend}}" wx:for-item="bar" wx:key="*this" class="trend-bar {{item.change >= 0 ? 'upbar' : 'downbar'}}" style="height: {{bar}}rpx;"></view>
+      </view>
+
+      <view class="detail-grid">
+        <view>
+          <text class="detail-label">昨收</text>
+          <text class="detail-value">{{item.previousClose}}</text>
+        </view>
+        <view>
+          <text class="detail-label">高 / 低</text>
+          <text class="detail-value">{{item.high}} / {{item.low}}</text>
+        </view>
+        <view>
+          <text class="detail-label">成交额</text>
+          <text class="detail-value">{{item.turnover}}</text>
+        </view>
+        <view>
+          <text class="detail-label">监控分</text>
+          <text class="detail-value">{{item.score}}</text>
+        </view>
+      </view>
+
+      <view class="alert-editor">
+        <label>
+          <text>上破</text>
+          <input type="digit" value="{{item.upper}}" data-code="{{item.code}}" data-field="upper" bindblur="handleAlertBlur" />
+        </label>
+        <label>
+          <text>下破</text>
+          <input type="digit" value="{{item.lower}}" data-code="{{item.code}}" data-field="lower" bindblur="handleAlertBlur" />
+        </label>
+        <button class="ghost-button" data-code="{{item.code}}" bindtap="handleRemove">移除</button>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty" wx:if="{{!visibleStocks.length}}">
+    <text>当前筛选无股票</text>
+  </view>
+
+  <view class="footer-line">
+    <text>更新 {{updatedText}}</text>
+    <text>本地监控</text>
+  </view>
+</view>
+
+<view class="sheet-mask" wx:if="{{showAddSheet}}" bindtap="handleCloseAdd"></view>
+<view class="add-sheet {{showAddSheet ? 'show' : ''}}">
+  <view class="sheet-head">
+    <text>添加自选</text>
+    <button class="icon-button dark" bindtap="handleCloseAdd">×</button>
+  </view>
+  <view class="search-box in-sheet">
+    <text class="search-icon">⌕</text>
+    <input value="{{addKeyword}}" placeholder="搜索股票" bindinput="handleAddKeywordInput" />
+  </view>
+  <view class="candidate-list">
+    <button class="candidate" wx:for="{{candidates}}" wx:key="code" data-code="{{item.code}}" bindtap="handleAddStock">
+      <view>
+        <text class="candidate-name">{{item.name}}</text>
+        <text class="candidate-code">{{item.market}}{{item.code}} · {{item.industry}}</text>
+      </view>
+      <text class="candidate-price">{{item.price}}</text>
+    </button>
+  </view>
+</view>
