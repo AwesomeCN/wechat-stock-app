@@ -1,12 +1,39 @@
 {
   "pages": [
-    "pages/index/index"
+    "pages/index/index",
+    "pages/ai-analysis/ai-analysis",
+    "pages/daily-opportunities/daily-opportunities",
+    "pages/index-detail/index-detail",
+    "pages/future-detail/future-detail",
+    "pages/sector-detail/sector-detail",
+    "pages/stock-detail/stock-detail"
   ],
   "window": {
     "navigationBarTitleText": "每日股票监控",
     "navigationBarBackgroundColor": "#101820",
     "navigationBarTextStyle": "white",
     "backgroundColor": "#f4f6f8"
+  },
+  "tabBar": {
+    "custom": true,
+    "color": "#667483",
+    "selectedColor": "#1f7a5c",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "监控看板"
+      },
+      {
+        "pagePath": "pages/ai-analysis/ai-analysis",
+        "text": "AI分析"
+      },
+      {
+        "pagePath": "pages/daily-opportunities/daily-opportunities",
+        "text": "每日机会"
+      }
+    ]
   },
   "style": "v2",
   "sitemapLocation": "sitemap.json"

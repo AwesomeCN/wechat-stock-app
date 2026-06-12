@@ -1,0 +1,194 @@
+.page {
+  min-height: 100vh;
+  padding: 32rpx 28rpx 156rpx;
+  background: #f4f6f8;
+}
+
+.topbar,
+.section-head,
+.sector-top,
+.sector-stock,
+.stock-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.topbar {
+  margin-bottom: 24rpx;
+}
+
+.eyebrow,
+.title,
+.brief-label,
+.brief-text,
+.brief-source,
+.section-title,
+.section-subtitle,
+.sector-name,
+.sector-reason,
+.stock-name,
+.stock-title,
+.stock-code,
+.stock-price,
+.stock-change,
+.stock-reason {
+  display: block;
+}
+
+.eyebrow {
+  color: #667483;
+  font-size: 22rpx;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.title {
+  margin-top: 6rpx;
+  color: #101820;
+  font-size: 46rpx;
+  font-weight: 850;
+}
+
+.live-status {
+  display: flex;
+  height: 56rpx;
+  align-items: center;
+  justify-content: center;
+  gap: 10rpx;
+  padding: 0 18rpx;
+  border-radius: 8rpx;
+  background: #edf4f1;
+  color: #1f7a5c;
+  font-size: 23rpx;
+  font-weight: 850;
+}
+
+.live-dot {
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: 50%;
+  background: #1f7a5c;
+}
+
+.brief-card,
+.news-card,
+.sector-card,
+.stock-card,
+.risk-card {
+  border: 1rpx solid #e0e7ed;
+  border-radius: 8rpx;
+  background: #fff;
+}
+
+.brief-card {
+  margin-bottom: 24rpx;
+  padding: 28rpx;
+  background: #101820;
+}
+
+.brief-label {
+  color: #9facb9;
+  font-size: 23rpx;
+}
+
+.brief-text {
+  margin-top: 14rpx;
+  color: #fff;
+  font-size: 31rpx;
+  font-weight: 850;
+  line-height: 1.55;
+}
+
+.brief-source {
+  margin-top: 18rpx;
+  color: #9facb9;
+  font-size: 22rpx;
+}
+
+.section {
+  margin-bottom: 24rpx;
+}
+
+.section-head {
+  min-height: 58rpx;
+  margin-bottom: 14rpx;
+}
+
+.section-title {
+  color: #17212b;
+  font-size: 31rpx;
+  font-weight: 850;
+}
+
+.section-subtitle {
+  color: #7b8896;
+  font-size: 21rpx;
+}
+
+.news-card,
+.risk-card {
+  margin-bottom: 12rpx;
+  padding: 20rpx;
+  color: #25313d;
+  font-size: 25rpx;
+  line-height: 1.55;
+}
+
+.sector-card,
+.stock-card {
+  margin-bottom: 14rpx;
+  padding: 22rpx;
+}
+
+.sector-name,
+.stock-title {
+  color: #17212b;
+  font-size: 30rpx;
+  font-weight: 850;
+}
+
+.sector-change,
+.stock-change {
+  color: #d94141;
+  font-size: 25rpx;
+  font-weight: 850;
+}
+
+.sector-reason,
+.stock-reason {
+  margin-top: 14rpx;
+  color: #536270;
+  font-size: 24rpx;
+  line-height: 1.55;
+}
+
+.sector-stock {
+  min-height: 48rpx;
+  margin-top: 12rpx;
+  padding: 0 4rpx;
+}
+
+.stock-name {
+  color: #25313d;
+  font-size: 24rpx;
+}
+
+.stock-code {
+  margin-top: 8rpx;
+  color: #7b8896;
+  font-size: 22rpx;
+}
+
+.stock-side {
+  flex: 0 0 auto;
+  margin-left: 16rpx;
+  text-align: right;
+}
+
+.stock-price {
+  color: #17212b;
+  font-size: 31rpx;
+  font-weight: 850;
+}

@@ -1,0 +1,76 @@
+<view class="page">
+  <view class="topbar">
+    <view>
+      <text class="eyebrow">AI Daily Brief</text>
+      <text class="title">每日机会</text>
+    </view>
+    <view class="live-status">
+      <view class="live-dot"></view>
+      <text>自动更新</text>
+    </view>
+  </view>
+
+  <view class="brief-card">
+    <text class="brief-label">今日观察</text>
+    <text class="brief-text">{{report.marketBrief}}</text>
+    <text class="brief-source">{{report.sourceText}} · {{report.dateText}}</text>
+  </view>
+
+  <view class="section">
+    <view class="section-head">
+      <text class="section-title">前沿讯息</text>
+      <text class="section-subtitle">待接入真实资讯源</text>
+    </view>
+    <view class="news-card" wx:for="{{report.newsItems}}" wx:key="*this">
+      <text>{{item}}</text>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-head">
+      <text class="section-title">推荐关注板块</text>
+      <text class="section-subtitle">行情驱动排序</text>
+    </view>
+    <view class="sector-card" wx:for="{{report.sectorPicks}}" wx:key="name" data-name="{{item.name}}" bindtap="handleOpenSector">
+      <view class="sector-top">
+        <text class="sector-name">{{item.name}}</text>
+        <text class="sector-change">{{item.changeText}}</text>
+      </view>
+      <text class="sector-reason">{{item.reason}}</text>
+      <view class="sector-stock" wx:for="{{item.stocks}}" wx:for-item="stock" wx:key="code" catchtap="handleOpenStock" data-code="{{stock.code}}">
+        <text class="stock-name">{{stock.name}}</text>
+        <text class="stock-change">{{stock.changeText}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-head">
+      <text class="section-title">个股观察池</text>
+      <text class="section-subtitle">板块内活跃个股</text>
+    </view>
+    <view class="stock-card" wx:for="{{report.stockPicks}}" wx:key="code" data-code="{{item.code}}" bindtap="handleOpenStock">
+      <view class="stock-top">
+        <view>
+          <text class="stock-title">{{item.name}}</text>
+          <text class="stock-code">{{item.market}}{{item.code}} · {{item.sectorName}}</text>
+        </view>
+        <view class="stock-side">
+          <text class="stock-price">{{item.priceText}}</text>
+          <text class="stock-change">{{item.changeText}}</text>
+        </view>
+      </view>
+      <text class="stock-reason">{{item.reason}}</text>
+    </view>
+  </view>
+
+  <view class="section" wx:if="{{report.riskItems.length}}">
+    <view class="section-head">
+      <text class="section-title">风险观察</text>
+      <text class="section-subtitle">弱势板块</text>
+    </view>
+    <view class="risk-card" wx:for="{{report.riskItems}}" wx:key="*this">
+      <text>{{item}}</text>
+    </view>
+  </view>
+</view>

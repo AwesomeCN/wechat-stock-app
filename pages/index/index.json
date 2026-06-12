@@ -1,3 +1,4 @@
 {
-  "navigationBarTitleText": "每日股票监控"
+  "navigationBarTitleText": "监控看板",
+  "enablePullDownRefresh": true
 }

@@ -1,0 +1,67 @@
+<view class="page">
+  <view class="topbar">
+    <view>
+      <text class="eyebrow">AI Stock Analyst</text>
+      <text class="title">AI 个股分析</text>
+    </view>
+    <view class="live-status">
+      <view class="live-dot"></view>
+      <text>自动更新</text>
+    </view>
+  </view>
+
+  <view class="selector-panel">
+    <text class="panel-label">选择自选股</text>
+    <picker mode="selector" range="{{stockNames}}" value="{{selectedIndex}}" bindchange="handleStockChange">
+      <view class="picker-row">
+        <view>
+          <text class="picker-name">{{selectedNameText}}</text>
+          <text class="picker-code">{{selectedCodeText}}</text>
+        </view>
+        <text class="picker-arrow">›</text>
+      </view>
+    </picker>
+  </view>
+
+  <view class="quote-card" wx:if="{{selectedStock}}">
+    <view>
+      <text class="quote-name">{{selectedStock.name}}</text>
+      <text class="quote-subtitle">{{selectedStock.industry}} · 更新 {{updatedText}}</text>
+    </view>
+    <view class="quote-side">
+      <text class="quote-price">{{selectedStock.priceText}}</text>
+      <text class="quote-change {{selectedStock.changeClass}}">{{selectedStock.changeText}}</text>
+    </view>
+  </view>
+
+  <view class="action-row">
+    <button class="primary-button" bindtap="handleAnalyze">生成分析</button>
+    <button class="secondary-button" bindtap="handleOpenStockDetail">看走势</button>
+  </view>
+
+  <view class="analysis-card" wx:if="{{analysis}}">
+    <view class="analysis-head">
+      <view>
+        <text class="analysis-title">{{analysis.title}}</text>
+        <text class="analysis-subtitle">{{analysis.subtitle}}</text>
+      </view>
+      <text class="analysis-badge">{{analysis.badge}}</text>
+    </view>
+    <text class="summary-text">{{analysis.summary}}</text>
+
+    <view class="analysis-point" wx:for="{{analysis.points}}" wx:key="label">
+      <text class="point-label">{{item.label}}</text>
+      <text class="point-value">{{item.value}}</text>
+    </view>
+  </view>
+
+  <view class="section" wx:if="{{analysis}}">
+    <view class="section-head">
+      <text class="section-title">后续观察</text>
+      <text class="section-subtitle">{{analysis.sourceText}}</text>
+    </view>
+    <view class="todo-card" wx:for="{{analysis.actions}}" wx:key="*this">
+      <text>{{item}}</text>
+    </view>
+  </view>
+</view>

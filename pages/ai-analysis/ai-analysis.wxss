@@ -1,0 +1,275 @@
+.page {
+  min-height: 100vh;
+  padding: 32rpx 28rpx 156rpx;
+  background: #f4f6f8;
+}
+
+.topbar,
+.picker-row,
+.quote-card,
+.action-row,
+.analysis-head,
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.topbar {
+  margin-bottom: 24rpx;
+}
+
+.eyebrow,
+.title,
+.panel-label,
+.picker-name,
+.picker-code,
+.quote-name,
+.quote-subtitle,
+.quote-price,
+.quote-change,
+.analysis-title,
+.analysis-subtitle,
+.summary-text,
+.point-label,
+.point-value,
+.section-title,
+.section-subtitle {
+  display: block;
+}
+
+.eyebrow {
+  color: #667483;
+  font-size: 22rpx;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.title {
+  margin-top: 6rpx;
+  color: #101820;
+  font-size: 46rpx;
+  font-weight: 850;
+}
+
+.primary-button,
+.secondary-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8rpx;
+  font-weight: 850;
+}
+
+.selector-panel,
+.quote-card,
+.analysis-card,
+.todo-card {
+  border: 1rpx solid #e0e7ed;
+  border-radius: 8rpx;
+  background: #fff;
+}
+
+.live-status {
+  display: flex;
+  height: 56rpx;
+  align-items: center;
+  gap: 10rpx;
+  padding: 0 18rpx;
+  border-radius: 8rpx;
+  background: #edf4f1;
+  color: #1f7a5c;
+  font-size: 23rpx;
+  font-weight: 850;
+}
+
+.live-dot {
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: 50%;
+  background: #1f7a5c;
+}
+
+.selector-panel {
+  margin-bottom: 18rpx;
+  padding: 22rpx;
+}
+
+.panel-label {
+  margin-bottom: 12rpx;
+  color: #667483;
+  font-size: 23rpx;
+}
+
+.picker-row {
+  min-height: 76rpx;
+}
+
+.picker-name {
+  color: #17212b;
+  font-size: 32rpx;
+  font-weight: 850;
+}
+
+.picker-code {
+  margin-top: 8rpx;
+  color: #7b8896;
+  font-size: 23rpx;
+}
+
+.picker-arrow {
+  color: #9ca9b6;
+  font-size: 48rpx;
+}
+
+.quote-card {
+  min-height: 132rpx;
+  margin-bottom: 18rpx;
+  padding: 22rpx;
+}
+
+.quote-name {
+  color: #17212b;
+  font-size: 31rpx;
+  font-weight: 850;
+}
+
+.quote-subtitle {
+  margin-top: 8rpx;
+  color: #7b8896;
+  font-size: 22rpx;
+}
+
+.quote-side {
+  text-align: right;
+}
+
+.quote-price {
+  color: #17212b;
+  font-size: 40rpx;
+  font-weight: 850;
+}
+
+.quote-change {
+  margin-top: 8rpx;
+  font-size: 24rpx;
+  font-weight: 850;
+}
+
+.up {
+  color: #d94141;
+}
+
+.down {
+  color: #16845b;
+}
+
+.action-row {
+  gap: 14rpx;
+  margin-bottom: 20rpx;
+}
+
+.primary-button,
+.secondary-button {
+  height: 74rpx;
+  font-size: 26rpx;
+}
+
+.primary-button {
+  flex: 1;
+  background: #1f7a5c;
+  color: #fff;
+}
+
+.secondary-button {
+  width: 160rpx;
+  background: #e9eef2;
+  color: #25313d;
+}
+
+.analysis-card {
+  margin-bottom: 24rpx;
+  padding: 24rpx;
+}
+
+.analysis-head {
+  gap: 18rpx;
+  margin-bottom: 18rpx;
+}
+
+.analysis-title {
+  color: #17212b;
+  font-size: 33rpx;
+  font-weight: 850;
+}
+
+.analysis-subtitle {
+  margin-top: 8rpx;
+  color: #7b8896;
+  font-size: 22rpx;
+}
+
+.analysis-badge {
+  flex: 0 0 auto;
+  padding: 10rpx 14rpx;
+  border-radius: 8rpx;
+  background: #edf4f1;
+  color: #1f7a5c;
+  font-size: 22rpx;
+  font-weight: 850;
+}
+
+.summary-text {
+  margin-bottom: 20rpx;
+  color: #25313d;
+  font-size: 26rpx;
+  line-height: 1.65;
+}
+
+.analysis-point {
+  margin-top: 14rpx;
+  padding: 18rpx;
+  border-radius: 8rpx;
+  background: #f5f7f9;
+}
+
+.point-label {
+  color: #667483;
+  font-size: 22rpx;
+}
+
+.point-value {
+  margin-top: 8rpx;
+  color: #25313d;
+  font-size: 25rpx;
+  line-height: 1.55;
+}
+
+.section {
+  margin-bottom: 24rpx;
+}
+
+.section-head {
+  min-height: 58rpx;
+  margin-bottom: 14rpx;
+}
+
+.section-title {
+  color: #17212b;
+  font-size: 31rpx;
+  font-weight: 850;
+}
+
+.section-subtitle {
+  color: #7b8896;
+  font-size: 21rpx;
+}
+
+.todo-card {
+  margin-bottom: 12rpx;
+  padding: 20rpx;
+  color: #25313d;
+  font-size: 25rpx;
+  line-height: 1.5;
+}

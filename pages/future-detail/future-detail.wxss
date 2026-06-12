@@ -1,0 +1,130 @@
+.page {
+  min-height: 100vh;
+  padding: 32rpx 28rpx 48rpx;
+}
+
+.hero,
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.hero {
+  min-height: 178rpx;
+  margin-bottom: 20rpx;
+  padding: 30rpx;
+  border-radius: 8rpx;
+  background: #101820;
+  color: #fff;
+}
+
+.eyebrow,
+.title,
+.main-number,
+.sub-change,
+.section-title,
+.section-subtitle,
+.metric-label,
+.metric-value {
+  display: block;
+}
+
+.eyebrow {
+  color: #9facb9;
+  font-size: 22rpx;
+  font-weight: 700;
+}
+
+.title {
+  margin-top: 8rpx;
+  font-size: 42rpx;
+  font-weight: 850;
+}
+
+.hero-quote {
+  flex: 0 0 auto;
+  text-align: right;
+}
+
+.main-number {
+  font-size: 48rpx;
+  font-weight: 850;
+}
+
+.sub-change {
+  margin-top: 8rpx;
+  font-size: 24rpx;
+  font-weight: 850;
+}
+
+.chart-panel,
+.metrics-grid view {
+  border: 1rpx solid #e0e7ed;
+  border-radius: 8rpx;
+  background: #fff;
+}
+
+.chart-panel {
+  margin-bottom: 22rpx;
+  padding: 22rpx;
+}
+
+.section-head {
+  min-height: 54rpx;
+  margin-bottom: 14rpx;
+}
+
+.section-title {
+  color: #17212b;
+  font-size: 30rpx;
+  font-weight: 850;
+}
+
+.section-subtitle,
+.metric-label {
+  color: #82909e;
+  font-size: 21rpx;
+}
+
+.chart-canvas {
+  width: 650rpx;
+  height: 360rpx;
+}
+
+.chart-axis {
+  display: flex;
+  justify-content: space-between;
+  color: #8a96a3;
+  font-size: 21rpx;
+}
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12rpx;
+  margin-bottom: 22rpx;
+}
+
+.metrics-grid view {
+  min-height: 92rpx;
+  padding: 14rpx 12rpx;
+}
+
+.metric-value {
+  overflow: hidden;
+  margin-top: 10rpx;
+  color: #25313d;
+  font-size: 24rpx;
+  font-weight: 850;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.up {
+  color: #d94141;
+}
+
+.down {
+  color: #16845b;
+}

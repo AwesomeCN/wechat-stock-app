@@ -1,0 +1,52 @@
+<view class="page">
+  <view class="hero">
+    <view>
+      <text class="eyebrow">{{detail.code}} · {{detail.unit}}</text>
+      <text class="title">{{detail.name}}</text>
+    </view>
+    <view class="hero-quote">
+      <text class="main-number">{{detail.priceText}}</text>
+      <text class="sub-change {{detail.changeClass}}">{{detail.changeValueText}} · {{detail.changeText}}</text>
+    </view>
+  </view>
+
+  <view class="chart-panel">
+    <view class="section-head">
+      <text class="section-title">实时走势图</text>
+      <text class="section-subtitle">{{detail.updatedText}}</text>
+    </view>
+    <canvas canvas-id="futureChart" class="chart-canvas"></canvas>
+    <view class="chart-axis">
+      <text>09:30</text>
+      <text>11:30</text>
+      <text>15:00</text>
+    </view>
+  </view>
+
+  <view class="metrics-grid">
+    <view>
+      <text class="metric-label">昨收</text>
+      <text class="metric-value">{{detail.previousCloseText}}</text>
+    </view>
+    <view>
+      <text class="metric-label">最高</text>
+      <text class="metric-value">{{detail.high}}</text>
+    </view>
+    <view>
+      <text class="metric-label">最低</text>
+      <text class="metric-value">{{detail.low}}</text>
+    </view>
+    <view>
+      <text class="metric-label">振幅</text>
+      <text class="metric-value">{{detail.amplitudeText}}</text>
+    </view>
+    <view>
+      <text class="metric-label">成交量</text>
+      <text class="metric-value">{{detail.volume}}</text>
+    </view>
+    <view>
+      <text class="metric-label">持仓量</text>
+      <text class="metric-value">{{detail.openInterest}}</text>
+    </view>
+  </view>
+</view>

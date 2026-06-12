@@ -1,0 +1,83 @@
+<view class="page">
+  <view class="hero">
+    <view>
+      <text class="eyebrow">{{detail.market}}{{detail.code}} · {{detail.industry}}</text>
+      <text class="title">{{detail.name}}</text>
+    </view>
+    <view class="hero-quote">
+      <text class="main-number">{{detail.priceText}}</text>
+      <text class="sub-change {{detail.changeClass}}">{{detail.changeText}}</text>
+    </view>
+  </view>
+
+  <view class="chart-panel">
+    <view class="section-head">
+      <text class="section-title">实时走势图</text>
+      <text class="section-subtitle">{{detail.updatedText}}</text>
+    </view>
+    <canvas canvas-id="stockChart" class="chart-canvas"></canvas>
+    <view class="chart-axis">
+      <text>09:30</text>
+      <text>11:30</text>
+      <text>15:00</text>
+    </view>
+  </view>
+
+  <view class="metrics-grid">
+    <view>
+      <text class="metric-label">昨收</text>
+      <text class="metric-value">{{detail.previousCloseText}}</text>
+    </view>
+    <view>
+      <text class="metric-label">最高</text>
+      <text class="metric-value">{{detail.highText}}</text>
+    </view>
+    <view>
+      <text class="metric-label">最低</text>
+      <text class="metric-value">{{detail.lowText}}</text>
+    </view>
+    <view>
+      <text class="metric-label">振幅</text>
+      <text class="metric-value">{{detail.amplitudeText}}</text>
+    </view>
+    <view>
+      <text class="metric-label">成交额</text>
+      <text class="metric-value">{{detail.turnover}}</text>
+    </view>
+    <view>
+      <text class="metric-label">成交量</text>
+      <text class="metric-value">{{detail.volume}}</text>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-head">
+      <text class="section-title">个股监控</text>
+      <text class="section-subtitle">{{detail.statusText}}</text>
+    </view>
+    <view class="monitor-card">
+      <label>
+        <text>上破</text>
+        <input type="digit" value="{{detail.upper}}" placeholder="0" data-field="upper" bindblur="handleMonitorBlur" />
+      </label>
+      <label>
+        <text>下破</text>
+        <input type="digit" value="{{detail.lower}}" placeholder="0" data-field="lower" bindblur="handleMonitorBlur" />
+      </label>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-head">
+      <text class="section-title">同板块个股</text>
+      <text class="section-subtitle">{{detail.industry}}</text>
+    </view>
+    <view class="peer-row" wx:for="{{detail.peers}}" wx:key="code" data-code="{{item.code}}" bindtap="handleOpenStock">
+      <view>
+        <text class="peer-name">{{item.name}}</text>
+        <text class="peer-code">{{item.market}}{{item.code}}</text>
+      </view>
+      <text class="peer-change {{item.changeClass}}">{{item.changeText}}</text>
+    </view>
+  </view>
+</view>

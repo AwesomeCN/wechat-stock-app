@@ -1,0 +1,84 @@
+<view class="page">
+  <view class="detail-hero">
+    <view>
+      <text class="eyebrow">{{detail.code}}</text>
+      <text class="title">{{detail.name}}</text>
+    </view>
+    <view class="quote-box">
+      <text class="point">{{detail.pointText}}</text>
+      <text class="change {{detail.changeClass}}">{{detail.changePointText}} · {{detail.changeText}}</text>
+    </view>
+  </view>
+
+  <view class="chart-panel">
+    <view class="section-head">
+      <text class="section-title">实时走势图</text>
+      <text class="section-subtitle">{{detail.updatedText}}</text>
+    </view>
+    <canvas canvas-id="trendChart" class="chart-canvas"></canvas>
+    <view class="chart-axis">
+      <text>09:30</text>
+      <text>11:30</text>
+      <text>15:00</text>
+    </view>
+  </view>
+
+  <view class="metrics-grid">
+    <view>
+      <text class="metric-label">昨收</text>
+      <text class="metric-value">{{detail.previousCloseText}}</text>
+    </view>
+    <view>
+      <text class="metric-label">最高</text>
+      <text class="metric-value">{{detail.highText}}</text>
+    </view>
+    <view>
+      <text class="metric-label">最低</text>
+      <text class="metric-value">{{detail.lowText}}</text>
+    </view>
+    <view>
+      <text class="metric-label">振幅</text>
+      <text class="metric-value">{{detail.amplitudeText}}</text>
+    </view>
+    <view>
+      <text class="metric-label">成交额</text>
+      <text class="metric-value">{{detail.turnover}}</text>
+    </view>
+    <view>
+      <text class="metric-label">成交量</text>
+      <text class="metric-value">{{detail.volume}}</text>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-head">
+      <text class="section-title">市场宽度</text>
+      <text class="section-subtitle">上涨 / 下跌</text>
+    </view>
+    <view class="breadth-row">
+      <view class="breadth-card">
+        <text class="breadth-number up">{{detail.breadth.rising}}</text>
+        <text class="breadth-label">上涨家数</text>
+      </view>
+      <view class="breadth-card">
+        <text class="breadth-number down">{{detail.breadth.falling}}</text>
+        <text class="breadth-label">下跌家数</text>
+      </view>
+      <view class="breadth-card">
+        <text class="breadth-number">{{detail.breadth.flat}}</text>
+        <text class="breadth-label">平盘家数</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-head">
+      <text class="section-title">相关强势板块</text>
+      <text class="section-subtitle">前三</text>
+    </view>
+    <view class="sector-card" wx:for="{{detail.relatedSectors}}" wx:key="name">
+      <text class="sector-name">{{item.name}}</text>
+      <text class="sector-change {{item.change >= 0 ? 'up' : 'down'}}">{{item.changeText}}</text>
+    </view>
+  </view>
+</view>

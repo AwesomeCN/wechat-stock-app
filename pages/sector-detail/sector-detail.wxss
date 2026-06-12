@@ -1,0 +1,153 @@
+.page {
+  min-height: 100vh;
+  padding: 32rpx 28rpx 48rpx;
+}
+
+.hero,
+.stock-row,
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.hero {
+  min-height: 178rpx;
+  margin-bottom: 20rpx;
+  padding: 30rpx;
+  border-radius: 8rpx;
+  background: #101820;
+  color: #fff;
+}
+
+.eyebrow,
+.title,
+.main-number,
+.sub-text,
+.metric-label,
+.metric-value,
+.section-title,
+.section-subtitle,
+.stock-name,
+.stock-code,
+.stock-price,
+.stock-change {
+  display: block;
+}
+
+.eyebrow {
+  color: #9facb9;
+  font-size: 22rpx;
+  font-weight: 700;
+}
+
+.title {
+  margin-top: 8rpx;
+  font-size: 42rpx;
+  font-weight: 850;
+}
+
+.hero-quote,
+.stock-quote {
+  flex: 0 0 auto;
+  text-align: right;
+}
+
+.main-number {
+  font-size: 48rpx;
+  font-weight: 850;
+}
+
+.sub-text {
+  margin-top: 8rpx;
+  color: #aeb9c4;
+  font-size: 22rpx;
+}
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12rpx;
+  margin-bottom: 22rpx;
+}
+
+.metrics-grid view,
+.stock-row {
+  border: 1rpx solid #e0e7ed;
+  border-radius: 8rpx;
+  background: #fff;
+}
+
+.metrics-grid view {
+  min-height: 92rpx;
+  padding: 14rpx 12rpx;
+}
+
+.metric-label,
+.section-subtitle,
+.stock-code {
+  color: #82909e;
+  font-size: 21rpx;
+}
+
+.metric-value {
+  margin-top: 10rpx;
+  color: #25313d;
+  font-size: 28rpx;
+  font-weight: 850;
+}
+
+.section {
+  margin-bottom: 22rpx;
+}
+
+.section-head {
+  min-height: 54rpx;
+  margin-bottom: 14rpx;
+}
+
+.section-title {
+  color: #17212b;
+  font-size: 30rpx;
+  font-weight: 850;
+}
+
+.stock-row {
+  min-height: 94rpx;
+  margin-bottom: 12rpx;
+  padding: 18rpx;
+}
+
+.stock-row.compact {
+  min-height: 82rpx;
+}
+
+.stock-name {
+  color: #17212b;
+  font-size: 28rpx;
+  font-weight: 850;
+}
+
+.stock-code {
+  margin-top: 8rpx;
+}
+
+.stock-price {
+  color: #17212b;
+  font-size: 28rpx;
+  font-weight: 850;
+}
+
+.stock-change {
+  margin-top: 8rpx;
+  font-size: 23rpx;
+  font-weight: 850;
+}
+
+.up {
+  color: #d94141;
+}
+
+.down {
+  color: #16845b;
+}
